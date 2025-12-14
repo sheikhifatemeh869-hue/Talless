@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>🎉 تبریک! پایان مأموریت تالس</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Tahoma, sans-serif;
+  background: #142b4f;
+  color:#f5e6c8;
+  text-align:center;
+  overflow:hidden;
+}
+
+.header{
+  font-size:36px;
+  font-weight:bold;
+  margin-top:40px;
+}
+
+.subheader{
+  font-size:22px;
+  margin-top:20px;
+  line-height:1.6;
+}
+
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation: explode 1s linear forwards;
+}
+
+@keyframes explode{
+  0% {transform: scale(1) translate(0,0); opacity:1;}
+  100% {transform: scale(2) translate(var(--x), var(--y)); opacity:0;}
+}
+
+.btn{
+  display:block;
+  margin:30px auto;
+  padding:14px 40px;
+  border:none;
+  border-radius:35px;
+  background:#2ecc71;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{ transform:scale(1); }
+  70%{ transform:scale(1.05); }
+  100%{ transform:scale(1); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">🎉 تبریک! مأموریت تالس کامل شد!</div>
+<div class="subheader">
+  شما با موفقیت مراحل آموزش تالس را گذراندید.<br>
+  اکنون می‌دانید:
+  <ul style="text-align:left; display:inline-block; margin-top:15px;">
+    <li>نسبت‌ها در خطوط موازی چگونه برابرند.</li>
+    <li>می‌توانید خط موازی با قاعده مثلث رسم کنید.</li>
+    <li>اضلاع مثلث و نسبت‌ها را محاسبه و بررسی کنید.</li>
+  </ul>
+</div>
+
+<button class="btn" onclick="restart()">شروع دوباره</button>
+
+<audio id="clapSound" autoplay>
+  <source src="https://www.soundjay.com/human/applause-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// فشفشه در صفحه پایانی
+function createFireworks(){
+  for(let i=0;i<50;i++){
+    const fw = document.createElement('div');
+    fw.className='firework';
+    fw.style.setProperty('--x', `${(Math.random()-0.5)*400}px`);
+    fw.style.setProperty('--y', `${(Math.random()-0.5)*400}px`);
+    fw.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    fw.style.left = `${window.innerWidth/2}px`;
+    fw.style.top = `${window.innerHeight/2}px`;
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1500);
+  }
+}
+
+// اجرای فشفشه خودکار
+createFireworks();
+setInterval(createFireworks, 2000);
+
+// دکمه شروع دوباره
+function restart(){
+  window.location.href = "stage1.html";
+}
+</script>
+
+</body>
+</html>
